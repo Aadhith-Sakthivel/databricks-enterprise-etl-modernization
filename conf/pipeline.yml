@@ -1,0 +1,21 @@
+# Defaults target Databricks Free Edition. Tests override catalog, landing_path and volumes of data.
+catalog: workspace
+schema_prefix: etlmod
+landing_path: /Volumes/workspace/etlmod_landing/files
+
+# Matches the simulated DataStage job, which truncates converted amounts.
+# "half_up" is the more usual rule; switching to it makes the parallel run report differences.
+fx_rounding: legacy_truncate
+
+# Columns a source may add without a code change. Anything else stops the load.
+allowed_new_columns:
+  customer: [preferred_channel]
+
+generator:
+  seed: 20261102
+  business_dates: ["2026-11-02", "2026-11-03", "2026-11-04"]
+  customers: 5000
+  accounts: 8000
+  initial_transactions: 100000
+  daily_transactions: 20000
+  history_days: 30

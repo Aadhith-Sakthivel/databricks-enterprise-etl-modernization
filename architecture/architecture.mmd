@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph legacy["Simulated legacy estate"]
+    db["Relational extracts<br/>CUSTOMER, PRODUCT, FX_RATE<br/>pipe-delimited CSV"]
+    mf["Mainframe files<br/>ACCTMAST, TRANFILE<br/>EBCDIC, COMP-3"]
+    ctl["CONTROL.json<br/>record counts and amounts"]
+    ds["Legacy job stand-in<br/>plain Python"]
+  end
+  subgraph lakehouse["Databricks, Unity Catalog, Delta Lake"]
+    bronze["Bronze<br/>records as received"]
+    silver["Silver<br/>typed, validated, deduplicated<br/>SCD Type 2 customers"]
+    quarantine["Quarantine<br/>rejects and duplicates"]
+    gold["Gold<br/>star schema and summaries"]
+    recon["Reconciliation<br/>19 checks per batch"]
+  end
+  db --> bronze
+  mf --> bronze
+  bronze --> silver --> gold
+  silver --> quarantine
+  quarantine -. "released when the account arrives" .-> silver
+  db --> ds
+  mf --> ds
+  ds -- "legacy totals" --> recon
+  ctl --> recon
+  bronze --> recon
+  silver --> recon
+  gold --> recon
