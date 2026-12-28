@@ -81,17 +81,41 @@ Run on Databricks Free Edition (serverless compute) on 28 December 2026. All 57 
 - **Reruns are safe.** Running all three batches again left the row counts, customer versions, quarantine and net amount unchanged.
 - **Run time.** The 12 steps took about 196 seconds in total. This is one run on a small data set, not a benchmark.
 
-![Reconciliation checks for the third batch, all passing](screenshots/05_reconciliation.png)
-
-![Rejected and duplicate records grouped by reason](screenshots/06_quarantine.png)
-
-![A customer whose segment changed, with both versions kept](screenshots/04_customer_history.png)
-
-![Totals unchanged after a second run](screenshots/07_rerun.png)
-
-More screenshots: [pipeline steps and timings](screenshots/01_pipeline_run.png), [a mainframe record before and after decoding](screenshots/02_ebcdic_decode.png), [row counts by layer](screenshots/03_layers.png).
-
 The automated tests use a smaller generated data set and run on GitHub Actions for each push.
+
+### Screenshots from Databricks
+
+**Pipeline run.** Every step of the three batches succeeded, with timings in seconds.
+
+![Pipeline run](screenshots/01_pipeline_run.png)
+
+**Mainframe decoding.** The first transaction record as raw EBCDIC bytes, then decoded through the copybook.
+
+![Mainframe decoding](screenshots/02_ebcdic_decode.png)
+
+**Rows in each layer.** Bronze keeps everything received. Silver and Gold hold the accepted transactions.
+
+![Rows in each layer](screenshots/03_layers.png)
+
+**Customer history.** A customer whose segment changed, with both versions kept.
+
+![Customer history](screenshots/04_customer_history.png)
+
+**Reconciliation.** Checks for the third batch. Expected and actual values match.
+
+![Reconciliation](screenshots/05_reconciliation.png)
+
+**Quarantine.** Rejected and duplicate records, grouped by reason.
+
+![Quarantine](screenshots/06_quarantine.png)
+
+**Rerun.** Totals are unchanged after loading all three batches again.
+
+![Rerun](screenshots/07_rerun.png)
+
+**Lineage in Unity Catalog.** The fact table reads from Silver tables and feeds both summary tables.
+
+![Lineage in Unity Catalog](screenshots/08_lineage.png)
 
 ## Run it on Databricks Free Edition
 

@@ -11,4 +11,4 @@ Run notebooks `00` to `05` in order, then capture these. The images already in `
 | `05_reconciliation.png` | Notebook 04, first table | Expected and actual values for each check |
 | `06_quarantine.png` | Notebook 04, second table | Rejected records grouped by reason |
 | `07_rerun.png` | Notebook 05, first output | Row counts and totals unchanged after a second run |
-| `08_lineage.png` (optional, not included) | Catalog, `etlmod_gold.fact_transaction`, Lineage | Tables feeding the fact table |
+| `08_lineage.png` | Catalog, `etlmod_gold.fact_transaction`, Lineage | Tables that feed the fact table, and tables built from it. Use the list, because the graph shows your email |
