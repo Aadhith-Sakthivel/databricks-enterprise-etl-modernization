@@ -68,13 +68,34 @@ Three business days are generated from a fixed seed: 140,320 transaction records
 
 ## Results
 
-Local test run on 28 December 2026 with a smaller generated data set (Spark 4.2.0, Delta Lake 4.4.1): all tests passed, and all 57 reconciliation checks passed across the three batches. The pipeline was also run through Spark Connect, the API that Databricks serverless uses, with the same result.
+Run on Databricks Free Edition (serverless compute) on 28 December 2026. All 57 reconciliation checks passed, 19 for each of the three batches.
 
-Databricks results are added here after a run in the workspace.
+| Batch | Transactions in Gold, running total | Net amount in USD, legacy job | Net amount in USD, Databricks | Difference |
+|---|---:|---:|---:|---:|
+| 2026-11-02 | 99,400 | -63,854,904.37 | -63,854,904.37 | 0.00 |
+| 2026-11-03 | 119,277 | -76,014,739.70 | -76,014,739.70 | 0.00 |
+| 2026-11-04 | 139,160 | -89,056,338.02 | -89,056,338.02 | 0.00 |
+
+- **Every record is accounted for.** Of 140,320 transaction records received, 139,160 reached Gold, 840 were rejected with a reason, and 320 were recorded as duplicates.
+- **Late accounts are handled.** Three transactions were held until their account arrived, then released.
+- **Reruns are safe.** Running all three batches again left the row counts, customer versions, quarantine and net amount unchanged.
+- **Run time.** The 12 steps took about 196 seconds in total. This is one run on a small data set, not a benchmark.
+
+![Reconciliation checks for the third batch, all passing](screenshots/05_reconciliation.png)
+
+![Rejected and duplicate records grouped by reason](screenshots/06_quarantine.png)
+
+![A customer whose segment changed, with both versions kept](screenshots/04_customer_history.png)
+
+![Totals unchanged after a second run](screenshots/07_rerun.png)
+
+More screenshots: [pipeline steps and timings](screenshots/01_pipeline_run.png), [a mainframe record before and after decoding](screenshots/02_ebcdic_decode.png), [row counts by layer](screenshots/03_layers.png).
+
+The automated tests use a smaller generated data set and run on GitHub Actions for each push.
 
 ## Run it on Databricks Free Edition
 
-1. In Databricks, create a Git folder from this repository. A private repository needs your GitHub account linked under **Settings > Linked accounts**.
+1. In Databricks, create a Git folder from this repository.
 2. Open `notebooks/` and run `00_setup` to `05_rerun_and_history` in order on serverless compute.
 3. Use [the screenshot guide](docs/screenshot_guide.md) to capture results.
 

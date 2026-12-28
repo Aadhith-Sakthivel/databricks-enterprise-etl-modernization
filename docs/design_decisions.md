@@ -25,3 +25,4 @@
 - Accounts keep only their latest version. Accounts rejected for an unknown customer are not retried automatically.
 - `MERGE` statements commit one table at a time. If a run stops halfway, tables can be out of step until the batch is rerun.
 - Quarantine keeps account numbers and amounts. Real data would need restricted access there.
+- Rows in the relational extracts are numbered with a window that has no partition, so Spark handles each extract on one task and prints a warning. That is fine for a few thousand rows, but a large extract would need another way to number them.
