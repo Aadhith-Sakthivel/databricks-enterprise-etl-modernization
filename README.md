@@ -171,4 +171,3 @@ The first run downloads the Delta Lake JARs from Maven Central.
 - [DataStage mapping](docs/legacy_mapping.md)
 - [Data dictionary](docs/data_dictionary.md)
 - [Sample queries](sql/sample_queries.sql)
-- [Interview questions with answers](docs/interview_questions.md)
